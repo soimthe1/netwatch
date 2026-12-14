@@ -128,13 +128,19 @@ Prometheus:
 
 ```
 main.go                 flags, HTTP server, graceful shutdown
+service*.go             -install / -uninstall: Windows service or systemd unit
 internal/snmp           SNMP client (v1/v2c/v3), MIB decoding, collectors, device classification
 internal/engine         discovery, polling, alert rules, notifications, forecasting, topology
 internal/store          SQLite (pure Go, no CGO): devices, history, alerts, settings
-internal/web            REST API, auth, CSV/Prometheus export, embedded UI (static/)
+internal/web            REST API, CSRF and DNS-rebinding guards, CSV/Prometheus export, embedded UI (static/)
 ```
 
-Ping uses the operating system's `ping` command, so no administrator rights are needed. MAC addresses come from the ARP cache and SNMP.
+- **Credentials are chosen per device.** Every SNMP credential (v1, v2c, v3) is tried on each new device and the one that answers is remembered. Later polls try that one first and fall back to the others, so a printer that only speaks v2c and a switch that needs v3 both work without per-device setup.
+- **Zero-config first run.** NetWatch reads this computer's network adapters, skips virtual ones (Hyper-V, WSL, Docker, VPN), and offers each real subnet for scanning. Networks larger than /24 are narrowed to the computer's own /24.
+- **Toner forecast.** Supply levels are sampled on each poll; a linear fit over recent history estimates the days left, which drives the "runs out soon" alert.
+- **Storage.** One SQLite file (`data/netwatch.db`, pure Go, no CGO). History is pruned after the configured number of days.
+- **Ping** uses the operating system's `ping` command, so no administrator rights are needed. MAC addresses come from the ARP cache and SNMP.
+- **The UI** is plain JavaScript and CSS embedded in the binary, with bundled fonts, so it works offline and air-gapped.
 
 ## Development
 
