@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Source for docs/social-preview.png (GitHub social preview, 1280x640).
+     Render: msedge --headless --screenshot=social-preview.png --window-size=1280,640 social.html -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Fira Sans"; font-weight: 400; src: url(../../internal/web/static/fonts/fira-sans-400.woff2); }
+@font-face { font-family: "Fira Sans"; font-weight: 700; src: url(../../internal/web/static/fonts/fira-sans-700.woff2); }
+@font-face { font-family: "Fira Code"; font-weight: 400; src: url(../../internal/web/static/fonts/fira-code-400.woff2); }
+html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+body { background: #1E1B22; color: #E4DFE8; font-family: "Fira Sans", sans-serif; position: relative;
+  background-image: radial-gradient(rgb(240 107 180 / .16) 1.2px, transparent 1.2px); background-size: 26px 26px; }
+.left { position: absolute; left: 88px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+.mark { display: flex; align-items: center; gap: 22px; }
+.mark img { width: 96px; height: 96px; }
+.mark h1 { margin: 0; font-size: 76px; letter-spacing: -.03em; color: #fff; font-weight: 700; }
+.mark h1 span { font-weight: 400; color: #E4DFE8; }
+p { margin: 0; font-size: 34px; line-height: 1.25; color: #fff; max-width: 15em; }
+.facts { font-family: "Fira Code", monospace; font-size: 20px; color: #A79EAF; display: flex; gap: 22px; flex-wrap: wrap; }
+.facts b { color: #F06BB4; font-weight: 400; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, #B0136E, #F06BB4 50%, #0098C7); }
+.shot { position: absolute; left: 700px; top: 92px; width: 720px; border-radius: 14px; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8); border: 1px solid #36313D; }
+</style></head><body>
+<div class="left">
+  <div class="mark"><img src="../../internal/web/static/logo.svg" alt=""><h1>Net<span>Watch</span></h1></div>
+  <p>Network and printer monitoring in a single file.</p>
+  <div class="facts"><span><b>●</b> SNMP v1 · v2c · v3</span><span><b>●</b> toner forecast</span><span><b>●</b> offline</span><span><b>●</b> free</span></div>
+</div>
+<img class="shot" src="../screenshots/overview.png" alt="">
+<div class="bar"></div>
+</body></html>
