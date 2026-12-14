@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NetWatch">
-  <!-- NetWatch: a printer's registration mark whose crosshair ends are network nodes. -->
-  <g fill="#22B3D1" stroke="#22B3D1">
-    <circle cx="32" cy="32" r="17" fill="none" stroke-width="4.5"/>
-    <path d="M32 11v42M11 32h42" stroke-width="4.5" stroke-linecap="round"/>
-    <circle cx="32" cy="7" r="6" stroke="none"/>
-    <circle cx="57" cy="32" r="6" stroke="none"/>
-    <circle cx="32" cy="57" r="6" stroke="none"/>
-    <circle cx="7" cy="32" r="6" stroke="none"/>
-    <circle cx="32" cy="32" r="6.5" stroke="none"/>
+  <!-- NetWatch: a printer's registration mark in magenta whose crosshair ends are cyan network nodes. -->
+  <g fill="none" stroke="#E0338F" stroke-width="4.5" stroke-linecap="round">
+    <circle cx="32" cy="32" r="17"/>
+    <path d="M32 11v42M11 32h42"/>
   </g>
+  <g fill="#18A9D6">
+    <circle cx="32" cy="7" r="6"/>
+    <circle cx="57" cy="32" r="6"/>
+    <circle cx="32" cy="57" r="6"/>
+    <circle cx="7" cy="32" r="6"/>
+  </g>
+  <circle cx="32" cy="32" r="6.5" fill="#E0338F"/>
 </svg>

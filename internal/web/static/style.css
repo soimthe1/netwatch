@@ -1,8 +1,9 @@
-/* NetWatch "Ink & Signal"
-   - Ink: blue-green neutrals, like printer ink. The sidebar is solid ink in both themes and
-     matches the switch-panel fleet strip on the overview.
-   - Signal: printer cyan (also the colour of patch cables) is the only brand colour.
-     Green / amber / red are reserved for device health.
+/* NetWatch "Toner"
+   - Graphite: warm, slightly plum neutrals, like the casing of a printer. The sidebar is
+     solid graphite in both themes and matches the switch-panel fleet strip on the overview.
+   - Magenta is the brand colour, with cyan as its partner (two of the CMYK toners).
+     Green / amber / red are reserved for device health; "down" is a vermilion red so it
+     never reads as brand magenta.
    - Type: Fira Sans for text, Fira Code for numbers and addresses (both bundled, SIL OFL). */
 @font-face { font-family: "Fira Sans"; font-weight: 400; font-display: swap; src: url(/static/fonts/fira-sans-400.woff2) format("woff2"); }
 @font-face { font-family: "Fira Sans"; font-weight: 500; font-display: swap; src: url(/static/fonts/fira-sans-500.woff2) format("woff2"); }
@@ -12,29 +13,31 @@
 @font-face { font-family: "Fira Code"; font-weight: 500; font-display: swap; src: url(/static/fonts/fira-code-500.woff2) format("woff2"); }
 
 :root {
-  --bg: #EEF2F3; --panel: #FFFFFF; --panel2: #F4F7F8; --line: #DCE3E4; --line-strong: #C4D0D2;
-  --text: #0F1C1F; --muted: #54686C; --faint: #7D9195;
-  --accent: #00738D; --accent-hover: #005F75; --accent-ink: #006A82; --accent-dim: #E0F0F3; --on-accent: #FFFFFF;
-  --up: #0E7F4B; --down: #C2352E; --warn: #9A6200; --info: #3A68AD; --unknown: #8A9DA1;
-  --up-bg: #E3F4EB; --down-bg: #FBE9E7; --warn-bg: #FBF1DC; --info-bg: #E6EEF8;
-  /* ink chrome: same in both themes */
-  --ink: #0C1A1D; --ink-2: #13262A; --ink-line: #1E3439; --ink-text: #D3E0E2; --ink-muted: #839A9E; --signal: #3CC8E4;
-  --led-up: #3DD68C; --led-down: #FF5A4E; --led-warn: #F2B544; --led-off: #3A4D54;
+  --bg: #F6F4F7; --panel: #FFFFFF; --panel2: #F9F7FA; --line: #E5E0E8; --line-strong: #CFC8D3;
+  --text: #1A1620; --muted: #5E5567; --faint: #887F90;
+  --accent: #B0136E; --accent-hover: #930F5C; --accent-ink: #A1105F; --accent-dim: #FBE7F2; --on-accent: #FFFFFF;
+  --second: #0098C7;
+  --up: #0E7F4B; --down: #C8381F; --warn: #9A6200; --info: #0077A3; --unknown: #8E8696;
+  --up-bg: #E3F4EB; --down-bg: #FCEAE5; --warn-bg: #FBF1DC; --info-bg: #E2F2F8;
+  /* graphite chrome: same in both themes */
+  --ink: #1E1B22; --ink-2: #2A2630; --ink-line: #36313D; --ink-text: #E4DFE8; --ink-muted: #A79EAF; --signal: #F06BB4;
+  --led-up: #3DD68C; --led-down: #FF5A3D; --led-warn: #F2B544; --led-off: #4A4452;
   --font: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-data: "Fira Code", ui-monospace, Consolas, monospace;
   --r-sm: 6px; --r: 10px; --r-lg: 14px;
-  --shadow: 0 1px 2px rgb(15 28 31 / .05), 0 0 0 1px rgb(15 28 31 / .02);
-  --lift: 0 20px 48px -16px rgb(15 28 31 / .35);
+  --shadow: 0 1px 2px rgb(30 27 34 / .05), 0 0 0 1px rgb(30 27 34 / .02);
+  --lift: 0 20px 48px -16px rgb(30 27 34 / .35);
   --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: light;
 }
 html[data-theme=dark] {
-  --bg: #0A1416; --panel: #0F1C1F; --panel2: #132326; --line: #1F3236; --line-strong: #2B4146;
-  --text: #E4EEEF; --muted: #95ABAE; --faint: #6E868A;
-  --accent: #3CC8E4; --accent-hover: #6FD6EA; --accent-ink: #6FD6EA; --accent-dim: #0E3038; --on-accent: #032229;
-  --up: #3DD68C; --down: #FF6B5E; --warn: #F2B544; --info: #86AEF2; --unknown: #6C8286;
-  --up-bg: #0D2B1F; --down-bg: #3A1714; --warn-bg: #2E230C; --info-bg: #142338;
-  --ink: #060E10; --ink-2: #0C1A1D; --ink-line: #16282C;
+  --bg: #121015; --panel: #1A171E; --panel2: #211D26; --line: #2F2A35; --line-strong: #3E3845;
+  --text: #EFEBF2; --muted: #ADA4B5; --faint: #807787;
+  --accent: #F06BB4; --accent-hover: #F58DC6; --accent-ink: #F58DC6; --accent-dim: #3B1529; --on-accent: #2A0A1C;
+  --second: #3CC4EE;
+  --up: #3DD68C; --down: #FF7255; --warn: #F2B544; --info: #5CC8F0; --unknown: #776F7F;
+  --up-bg: #0D2B1F; --down-bg: #3A1810; --warn-bg: #2E230C; --info-bg: #0E2A36;
+  --ink: #0D0B10; --ink-2: #1A171E; --ink-line: #27222C;
   --shadow: none; --lift: 0 24px 56px -16px rgb(0 0 0 / .8);
   color-scheme: dark;
 }
@@ -253,7 +256,7 @@ a.figure:hover { text-decoration: none; background: var(--panel2); }
 
 /* ---------- first run ---------- */
 .quickstart { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 32px 34px; box-shadow: var(--shadow); max-width: 760px; position: relative; overflow: hidden; }
-.quickstart::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--led-up)); }
+.quickstart::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--second)); }
 .quickstart h2 { font-size: 24px; letter-spacing: -.02em; margin-bottom: 8px; }
 .quickstart > p { color: var(--muted); margin: 0 0 22px; max-width: 60ch; }
 .subnets { display: grid; gap: 10px; margin-bottom: 18px; }
@@ -265,7 +268,7 @@ a.figure:hover { text-decoration: none; background: var(--panel2); }
 
 
 /* ---------- modal + toast ---------- */
-.modal { position: fixed; inset: 0; background: rgb(6 14 16 / .55); backdrop-filter: blur(3px); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.modal { position: fixed; inset: 0; background: rgb(13 11 16 / .55); backdrop-filter: blur(3px); display: grid; place-items: center; z-index: 50; padding: 16px; }
 .modal-card { width: min(620px, 100%); max-height: 90vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 24px; box-shadow: var(--lift); animation: pop .18s var(--ease); }
 @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } }
 .modal-card header, .modal-card footer { display: flex; align-items: center; gap: 10px; }
