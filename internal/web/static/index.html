@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetWatch</title>
+<link rel="icon" type="image/svg+xml" href="/brand/logo.svg">
+<script src="/static/theme.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/brand/theme.css">
+<script type="module" src="/static/vis-loader.js"></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div id="app" class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo"></span><span class="word" data-brand-name><b>Net</b><span>Watch</span></span></div>
+    <nav id="nav">
+      <a href="#/dashboard" data-route="dashboard"><i data-icon="overview"></i>Overview</a>
+      <a href="#/devices" data-route="devices"><i data-icon="devices"></i>Devices</a>
+      <a href="#/printers" data-route="printers"><i data-icon="printer"></i>Printers</a>
+      <a href="#/topology" data-route="topology"><i data-icon="topology"></i>Topology</a>
+      <a href="#/alerts" data-route="alerts"><i data-icon="alert"></i>Alerts<span id="nav-alerts" class="pill" hidden></span></a>
+      <a href="#/discovery" data-route="discovery"><i data-icon="discovery"></i>Discovery</a>
+      <a href="#/events" data-route="events"><i data-icon="activity"></i>Activity</a>
+      <a href="#/settings" data-route="settings"><i data-icon="settings"></i>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="engine-status" class="muted small"></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <button class="btn ghost icon menu-btn" data-action="menu" aria-label="Menu"><i data-icon="menu"></i></button>
+      <h1 id="title">Overview</h1>
+      <div class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Search name, IP, MAC, model…" aria-label="Search devices"></div>
+      <button class="btn ghost icon theme-btn" data-action="theme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><span class="moon"><i data-icon="moon"></i></span><span class="sun"><i data-icon="sun"></i></span></button>
+    </header>
+    <section id="view" class="view"></section>
+  </main>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <form id="modal-form" class="modal-card">
+    <header><h2 id="modal-title"></h2><button type="button" class="btn ghost icon" data-action="close-modal" aria-label="Close"><i data-icon="close"></i></button></header>
+    <div id="modal-body"></div>
+    <p id="modal-error" class="error" role="alert"></p>
+    <footer><button type="button" class="btn ghost" data-action="close-modal">Cancel</button><button class="btn primary" type="submit" id="modal-ok">Save</button></footer>
+  </form>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# build output
+/netwatch
+*.exe
+/dist/
+
+# runtime data (database holds SNMP/SMTP secrets)
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+.DS_Store
